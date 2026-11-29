@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T18:06:00+01:00",
+  "title": "Design System: NetMerge Studio",
+  "extensions": {
+    "colorMeta": {
+      "inbound-cyan": { "role": "primary", "displayName": "Inbound Cyan", "canonical": "#2ED1C7", "tonalRamp": ["#073330", "#0D5752", "#147D76", "#1EA59C", "#2ED1C7", "#69E0D9", "#A4EEE9", "#E3FBF9"] },
+      "outbound-coral": { "role": "secondary", "displayName": "Outbound Coral", "canonical": "#FF6147", "tonalRamp": ["#3A100A", "#681B11", "#98291C", "#CA3B2A", "#FF6147", "#FF8D7B", "#FFB9AC", "#FFE7E2"] },
+      "healthy-green": { "role": "tertiary", "displayName": "Healthy Green", "canonical": "#61D173", "tonalRamp": ["#102F16", "#1A5225", "#267735", "#389E49", "#61D173", "#8FE09B", "#BBEDC2", "#E7F9E9"] },
+      "warning-amber": { "role": "tertiary", "displayName": "Warning Amber", "canonical": "#FFB83D", "tonalRamp": ["#382400", "#674200", "#966400", "#C98912", "#FFB83D", "#FFCE78", "#FFE1AE", "#FFF4E1"] },
+      "graphite-dark": { "role": "neutral", "displayName": "Warm Graphite", "canonical": "#1F1F1F", "tonalRamp": ["#171717", "#2B2B2B", "#414141", "#595959", "#737373", "#969696", "#C2C2C2", "#F0F0F0"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Rounded Display", "purpose": "Page and operating-state headings." },
+      "measurement": { "displayName": "Tabular Measurement", "purpose": "Rates, weights, limits, PIDs, and counts." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "live-sample", "value": "1s", "purpose": "The visible rhythm of traffic and status updates; state motion follows data rather than decoration." }
+    ],
+    "breakpoints": [
+      { "name": "minimum-window", "value": "760px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Operational Surface",
+      "kind": "card",
+      "refersTo": "surface",
+      "description": "Tonal panel for one operational group.",
+      "html": "<section class=\"ds-surface\"><strong>Traffico in tempo reale</strong><p>Stato e misure correlate.</p></section>",
+      "css": ".ds-surface{font-family:-apple-system,sans-serif;background:#1f1f1f;color:#f2f2f2;border:1px solid #4a4a4a;border-radius:14px;padding:18px}.ds-surface p{color:#aaa;margin:8px 0 0}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Constructive operation, enabled only when valid.",
+      "html": "<button class=\"ds-button\">Applica modifiche</button>",
+      "css": ".ds-button{font:600 13px -apple-system,sans-serif;background:#2ed1c7;color:#1f1f1f;border:0;border-radius:6px;padding:6px 12px}.ds-button:hover{filter:brightness(1.08)}.ds-button:focus-visible{outline:3px solid rgba(46,209,199,.45);outline-offset:2px}.ds-button:active{filter:brightness(.9)}"
+    },
+    {
+      "name": "Directional Measurement",
+      "kind": "custom",
+      "refersTo": "measurement-inbound",
+      "description": "Paired inbound and outbound live rates.",
+      "html": "<div class=\"ds-measure\"><span class=\"ds-in\">↓ 12.4 Mbit/s</span><span class=\"ds-out\">↑ 3.1 Mbit/s</span></div>",
+      "css": ".ds-measure{display:flex;gap:24px;font:600 20px -apple-system,sans-serif;font-variant-numeric:tabular-nums}.ds-in{color:#2ed1c7}.ds-out{color:#ff6147}"
+    },
+    {
+      "name": "Interface Row",
+      "kind": "nav",
+      "description": "Compact selectable link comparison row.",
+      "html": "<div class=\"ds-row\"><i></i><span><b>Wi-Fi</b><small>en0 · Wi-Fi</small></span><em>↓ 628 Kbit/s<br>↑ 325 Kbit/s</em></div>",
+      "css": ".ds-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:#3a3a3a;color:#f2f2f2;font-family:-apple-system,sans-serif}.ds-row i{width:8px;height:8px;border-radius:50%;background:#61d173}.ds-row span{display:grid}.ds-row small{color:#aaa}.ds-row em{margin-left:auto;text-align:right;font-style:normal;font-variant-numeric:tabular-nums;color:#2ed1c7}"
+    },
+    {
+      "name": "Live Flow Trace",
+      "kind": "custom",
+      "description": "Signature diagram joining one aggregate to active physical links.",
+      "html": "<div class=\"ds-flow\"><b>AGGREGATO</b><span></span><i>● Wi-Fi<br>● iPhone USB</i></div>",
+      "css": ".ds-flow{display:grid;grid-template-columns:110px 1fr 120px;align-items:center;color:#eee;font:600 13px -apple-system,sans-serif}.ds-flow span{height:40px;background:linear-gradient(174deg,transparent 45%,#2ed1c7 46% 49%,transparent 50%),linear-gradient(186deg,transparent 49%,#ff6147 50% 53%,transparent 54%)}.ds-flow i{font-style:normal;line-height:24px;color:#61d173}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Connected Systems Manual",
+    "overview": "NetMerge Studio combines the discipline of an Olivetti-era technical manual with a familiar native macOS operating surface. The hierarchy is operational: state first, rates second, controls only where they apply.",
+    "keyCharacteristics": ["Native macOS shell and controls.", "Compact, aligned measurement fields.", "Cyan inbound and coral outbound traces.", "Green and amber reserved for operational meaning."],
+    "rules": [
+      { "name": "Direction Has a Color", "body": "Cyan always means inbound/download and coral always means outbound/upload.", "section": "colors" },
+      { "name": "Data Keeps Its Columns", "body": "Changing rates never move neighboring labels; use tabular digits and fixed alignment.", "section": "typography" },
+      { "name": "Flat By Default", "body": "Separation comes from tone, spacing, and rules; shadow is not part of the current system.", "section": "elevation" }
+    ],
+    "dos": ["Do show real values or an explicit unavailable/loading state.", "Do expose state and rate together to VoiceOver."],
+    "donts": ["Don't use cyan or coral as generic decoration.", "Don't replace native controls with themed replicas.", "Don't simulate operational traffic, engine state, or connectivity."]
+  }
+}
